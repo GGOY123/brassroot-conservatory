@@ -1,5 +1,6 @@
 // Canvas rendering of the conservatory: glass backdrop, stone corridors,
-// hedge walls, the exit gate, tools, thorns, particles and the keeper.
+// bold hedge walls, the exit gate with its light beam, tools, thorns,
+// particles and the keeper. Presentation is tuned to read at thumbnail size.
 // Everything is drawn from state each frame; there are no image assets.
 
 import { STAGE, MAZE_AREA, PALETTE, FONT } from './config.js';
@@ -229,8 +230,21 @@ function drawExitGate(ctx, run, layout, time) {
   ctx.fillStyle = glow;
   ctx.beginPath(); ctx.arc(cx, py + cell / 2, cell * 1.5, 0, Math.PI * 2); ctx.fill();
 
+  // Light beam: the way out must be findable at thumbnail size.
+  const beam = ctx.createLinearGradient(0, 0, 0, py + cell);
+  beam.addColorStop(0, 'rgba(255, 210, 62, 0)');
+  beam.addColorStop(1, `rgba(255, 210, 62, ${0.5 * pulse})`);
+  ctx.fillStyle = beam;
+  ctx.beginPath();
+  ctx.moveTo(cx - cell * 0.16, 0);
+  ctx.lineTo(cx + cell * 0.16, 0);
+  ctx.lineTo(cx + cell * 0.55, py + cell);
+  ctx.lineTo(cx - cell * 0.55, py + cell);
+  ctx.closePath();
+  ctx.fill();
+
   // Arched brass gate, taller than one cell so the way out reads at a glance.
-  const w = cell * 1.06, h = cell * 1.52;
+  const w = cell * 1.3, h = cell * 1.85;
   const gx = cx - w / 2, gy = py + cell - h;
   ctx.fillStyle = unlocked ? '#ffe9a8' : '#3a6b4e';
   ctx.beginPath();
@@ -271,18 +285,18 @@ function drawExitGate(ctx, run, layout, time) {
     ctx.textBaseline = 'middle';
     ctx.fillText(`${run.seedsHeld}/${run.wing.seeds}`, cx, gy + h * 0.48 + cell * 0.22);
   }
-  ctx.font = `800 ${Math.max(12, cell * 0.34)}px ${FONT}`;
+  ctx.font = `900 ${Math.max(20, cell * 0.56)}px ${FONT}`;
   ctx.textAlign = 'center';
-  ctx.lineWidth = 4;
-  ctx.strokeStyle = 'rgba(8, 26, 21, 0.9)';
-  ctx.strokeText('EXIT', cx, gy - cell * 0.18);
+  ctx.lineWidth = 7;
+  ctx.strokeStyle = 'rgba(4, 20, 12, 0.95)';
+  ctx.strokeText('EXIT', Math.min(cx, originX + layout.width - cell * 0.85), gy - cell * 0.3);
   ctx.fillStyle = PALETTE.brassLight;
-  ctx.fillText('EXIT', cx, gy - cell * 0.18);
+  ctx.fillText('EXIT', Math.min(cx, originX + layout.width - cell * 0.85), gy - cell * 0.3);
 }
 
 function drawWalls(ctx, run, layout) {
   const { cell, originX, originY } = layout;
-  const thickness = Math.max(5, cell * 0.22);
+  const thickness = Math.max(7, cell * 0.36);
   ctx.lineCap = 'round';
 
   const segments = [];
@@ -399,7 +413,7 @@ function drawPreviewPath(ctx, run, layout) {
     const cy = originY + (step.y + 0.5) * cell;
     ctx.fillStyle = PALETTE.coral;
     ctx.beginPath();
-    ctx.arc(cx, cy, Math.max(3.5, cell * 0.13), 0, Math.PI * 2);
+    ctx.arc(cx, cy, Math.max(5, cell * 0.19), 0, Math.PI * 2);
     ctx.fill();
     ctx.strokeStyle = PALETTE.cream;
     ctx.lineWidth = 1.5;
@@ -426,9 +440,9 @@ function drawKeeper(ctx, run, layout) {
   ctx.fill();
   // Coral ring: the keeper must be findable at contact-sheet size.
   ctx.strokeStyle = PALETTE.coral;
-  ctx.lineWidth = Math.max(2.5, s * 0.08);
+  ctx.lineWidth = Math.max(4, s * 0.13);
   ctx.beginPath();
-  ctx.arc(cx, cy - s * 0.05, s * 0.52, 0, Math.PI * 2);
+  ctx.arc(cx, cy - s * 0.05, s * 0.62, 0, Math.PI * 2);
   ctx.stroke();
   ctx.strokeStyle = 'rgba(247, 236, 208, 0.85)';
   ctx.lineWidth = Math.max(1.2, s * 0.035);

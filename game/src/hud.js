@@ -30,12 +30,12 @@ function drawMinimap(ctx, run, x, y, width, time) {
 
   for (let cy = 0; cy < run.maze.rows; cy++) for (let cx = 0; cx < run.maze.cols; cx++) {
     if (!run.explored.has(cellKey(cx, cy))) continue;
-    ctx.fillStyle = '#cdbd97';
+    ctx.fillStyle = '#f2dfae';
     ctx.fillRect(x + cx * cellW, y + cy * cellH, cellW, cellH);
   }
   // Explored walls, so the filled map still reads as a maze.
-  ctx.strokeStyle = '#1d4638';
-  ctx.lineWidth = Math.max(1, cellW * 0.22);
+  ctx.strokeStyle = '#06351d';
+  ctx.lineWidth = Math.max(1.6, cellW * 0.34);
   ctx.beginPath();
   for (let cy = 0; cy < run.maze.rows; cy++) for (let cx = 0; cx < run.maze.cols; cx++) {
     if (!run.explored.has(cellKey(cx, cy))) continue;
@@ -129,12 +129,12 @@ export function drawPanel(ctx, run, time) {
   ctx.fillStyle = PALETTE.muted;
   ctx.font = `700 13px ${FONT}`;
   ctx.fillText('TIME', left + 14, y + 18);
-  ctx.fillText('STEPS', left + 196, y + 18);
+  ctx.fillText('STEPS', left + 188, y + 18);
   ctx.fillStyle = run.penaltyFlash > 0 ? '#ff7d9c' : PALETTE.cream;
-  ctx.font = `800 31px ${MONO}`;
+  ctx.font = `800 40px ${MONO}`;
   ctx.fillText(formatTime(run.time), left + 12, y + 54);
   ctx.fillStyle = PALETTE.cream;
-  ctx.fillText(String(run.steps), left + 194, y + 54);
+  ctx.fillText(String(run.steps), left + 186, y + 56);
   if (run.penaltyFlash > 0) {
     ctx.fillStyle = '#ff7d9c';
     ctx.font = `800 20px ${FONT}`;

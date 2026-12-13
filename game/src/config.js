@@ -4,8 +4,8 @@
 export const STAGE = { width: 1280, height: 720 };
 
 /** The maze takes the left ~900 px; the HUD card sits on the right. */
-export const MAZE_AREA = { x: 28, y: 54, width: 876, height: 638 };
-export const PANEL = { x: 928, y: 54, width: 324, height: 638 };
+export const MAZE_AREA = { x: 14, y: 36, width: 924, height: 664 };
+export const PANEL = { x: 950, y: 36, width: 316, height: 664 };
 
 export const STEP = 1 / 60;
 
@@ -80,28 +80,28 @@ export const PALETTE = {
   brass: '#c7953c',
   brassLight: '#f2cd74',
   brassDark: '#7a571c',
-  stone: '#e7dcc3',
-  stoneAlt: '#ded1b2',
+  stone: '#f7eed2',
+  stoneAlt: '#ecd9ac',
   stoneLine: '#c6b795',
   stoneSpeck: '#b8a986',
-  hedge: '#173f2c',
-  hedgeLight: '#236047',
-  hedgeDark: '#0d2a1c',
-  hedgeLeaf: '#3a7f56',
-  gold: '#f6c95a',
+  hedge: '#0b3d24',
+  hedgeLight: '#1f7a45',
+  hedgeDark: '#04180e',
+  hedgeLeaf: '#57c46e',
+  gold: '#ffd23e',
   goldDeep: '#b07a22',
-  magenta: '#c62c72',
+  magenta: '#ff2e88',
   magentaDeep: '#781443',
-  coral: '#e35c45',
+  coral: '#ff4b2e',
   coralDark: '#a83a29',
   cream: '#f7ecd0',
   skin: '#f0c9a2',
   ink: '#12211b',
   text: '#f6efdb',
   muted: '#a9b9aa',
-  panel: '#0f2821',
+  panel: '#08241a',
   panelEdge: '#1d4638',
-  fog: '#0a1a15',
+  fog: '#03120c',
   trail: 'rgba(246, 201, 90, 0.10)',
   path: 'rgba(246, 201, 90, 0.9)',
 };
